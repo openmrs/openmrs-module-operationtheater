@@ -38,7 +38,6 @@ public class SurgicalBlockServiceImpl extends BaseOpenmrsService implements Surg
 	
 	static final String SURGICAL_ORDER_CONCEPT_UUID_GP = "operationtheater.surgicalOrderConceptUuid";
 	
-	// Privilege names owned by bedmanagement (see @Authorized on BedManagementService); it exports no constants.
 	private static final String BED_MANAGEMENT_GET_ADMISSION_LOCATIONS = "Get Admission Locations";
 	
 	private static final String BED_MANAGEMENT_GET_BEDS = "Get Beds";
@@ -148,13 +147,6 @@ public class SurgicalBlockServiceImpl extends BaseOpenmrsService implements Surg
 	}
 	
 	private void createAndLinkSurgeryOrder(SurgicalAppointment appointment, SurgicalBlock block) {
-		// Proxy privileges needed to create the visit/encounter/order on the caller's behalf.
-		// BED_MANAGEMENT_GET_* aren't OpenMRS core privileges: they're required by bedmanagement's
-		// VisitWithBedPatientAssignmentValidator, which is registered as a global Visit validator
-		// and so runs against ANY new visit, including the one ADD_VISITS/saveEncounter triggers here.
-		// bedmanagement's VisitWithBedPatientAssignmentSaveHandler (needs "Assign Beds" and
-		// "Edit Admission Locations") is deliberately not covered: it only acts on visits saved with a
-		// stopDatetime, and the visit created here is always open.
 		List<String> privileges = Arrays.asList(PrivilegeConstants.GET_ENCOUNTER_TYPES, PrivilegeConstants.ADD_ENCOUNTERS,
 		    PrivilegeConstants.GET_VISITS, PrivilegeConstants.GET_VISIT_TYPES, PrivilegeConstants.ADD_VISITS,
 		    PrivilegeConstants.GET_ORDER_TYPES, PrivilegeConstants.ADD_ORDERS, PrivilegeConstants.GET_CONCEPTS,

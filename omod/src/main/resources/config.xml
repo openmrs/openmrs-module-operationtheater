@@ -19,7 +19,7 @@
 	<!--</aware_of_modules>-->
 
 	<require_modules>
-		<require_module version="${webservices.restRequiredVersion}">org.openmrs.module.webservices.rest</require_module>
+		<require_module version="${webservices.restVersion}">org.openmrs.module.webservices.rest</require_module>
 		<require_module version="${bedmanagementVersion}">org.openmrs.module.bedmanagement</require_module>
 		<require_module version="${openmrsAtomfeedVersion}">org.ict4h.openmrs.openmrs-atomfeed</require_module>
 	</require_modules>
