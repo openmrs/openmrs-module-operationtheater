@@ -35,7 +35,9 @@ import static org.junit.Assert.fail;
         "classpath:TestingApplicationContext.xml" }, inheritLocations = true)
 public class SurgicalBlockServiceTest extends BaseModuleWebContextSensitiveTest {
 	
-	/** Mirrors the elevated privileges in SurgicalBlockServiceImpl#createAndLinkSurgeryOrder. */
+	/**
+	 * Mirrors the elevated privileges in SurgicalBlockServiceImpl#createAndLinkSurgeryOrder.
+	 */
 	private static final List<String> PROXIED_PRIVILEGES = Arrays.asList(PrivilegeConstants.GET_ENCOUNTER_TYPES,
 	    PrivilegeConstants.ADD_ENCOUNTERS, PrivilegeConstants.GET_VISITS, PrivilegeConstants.GET_VISIT_TYPES,
 	    PrivilegeConstants.ADD_VISITS, PrivilegeConstants.GET_ORDER_TYPES, PrivilegeConstants.ADD_ORDERS,
@@ -171,7 +173,8 @@ public class SurgicalBlockServiceTest extends BaseModuleWebContextSensitiveTest 
 		setupSurgeryOrderMetadata();
 		org.openmrs.Patient patient = Context.getPatientService().getPatient(10);
 		Context.authenticate(superUser, superUserPassword);
-		// Guard against a vacuous pass: the OT user must not hold these privileges on its own.
+		// Guard against a vacuous pass: the OT user must not hold these privileges on
+		// its own.
 		assertProxyPrivilegesNotHeld("before save, ");
 		
 		SurgicalBlock saved = saveBlockWithNewAppointmentFor(patient);
@@ -214,7 +217,9 @@ public class SurgicalBlockServiceTest extends BaseModuleWebContextSensitiveTest 
 		        .filter(a -> a.getPatient().getId().equals(patient.getId()) && !a.getVoided()).findFirst().orElse(null);
 	}
 	
-	/** Core rejects an Order whose class is not assignable to the order type's java class. */
+	/**
+	 * Core rejects an Order whose class is not assignable to the order type's java class.
+	 */
 	private void pointSurgeryOrderTypeAtMismatchedJavaClass() {
 		OrderType mismatched = new OrderType("Mismatched Surgery Order", "Order type used to force an order save failure",
 		        "org.openmrs.TestOrder");
